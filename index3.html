@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>reklamsız</title>
+    <style>
+         body {
+            background: linear-gradient(320deg, #667, #786547, #748547);
+        }
+        .yaz {
+            background-color: rgb(133, 133, 51);
+            border-radius: 20px;
+        } 
+        #gorevInput {
+            border-radius: 20px;
+            background: linear-gradient(320deg, #65766565, #264162, #715671);
+        }
+        /* Genel Sıfırlama */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Sayfayı Ortala */
+.ana-cerceve {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #e0e5ec; /* Modern gri arka plan */
+}
+
+/* İşte O Küçük Kutucuk */
+.app-box {
+    background: #ffffff;
+    width: 350px;
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.app-box h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #333;
+    font-size: 1.5rem;
+}
+
+/* Giriş Alanı Düzeni */
+.input-grubu {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.input-grubu input {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+.input-grubu input:focus {
+    border-color: #6c5ce7;
+}
+
+/* Senin Butonun */
+.yapilacaklar-butonu {
+    background-color: #6c5ce7;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: transform 0.2s, 0.3s;
+}
+
+.yapilacaklar-butonu:hover {
+    background-color: #5649c1;
+    transform: scale(1.05);
+}
+
+/* Liste ve Sil Butonu Stilleri */
+#gorevListesi {
+    list-style: none;
+}
+
+#gorevListesi li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #f9f9f9;
+    padding: 12px;
+    margin-bottom: 10px;
+    border-radius: 10px;
+    border-left: 5px solid #6c5ce7;
+    animation: fadeIn 0.3s ease;
+}
+
+.sil-btn {
+    background: #ff7675;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.75rem;
+}
+
+.sil-btn:hover {
+    background: #d63031;
+}
+    </style>
+</head>
+    </style>
+</head>
+<body>
+    <div class="ana-cerceve">
+    <div class="app-box">
+        <h2>Günlük Planım</h2>
+        
+        <div class="input-grubu">
+            <input type="text" id="gorevInput" placeholder="Planını yaz...">
+            <button class="yapilacaklar-butonu" id="ekleBtn">Ekle</button>
+        </div>
+
+        <ul id="gorevListesi">
+            </ul>
+    </div>
+</div>
+<script>
+    /* Yeni görev eklenince tatlı bir efekt */
+
+const buton = document.querySelector('.yapilacaklar-butonu');
+const input = document.querySelector('#gorevInput');
+const liste = document.querySelector('#gorevListesi');
+
+buton.addEventListener('click', () => {
+    const gorevMetni = input.value.trim(); // Boşlukları temizle
+
+    if (gorevMetni !== "") {
+        // 1. Yeni liste elemanı (li) oluştur
+        const li = document.createElement('li');
+        
+        // 2. İçine görevi ve silme butonunu ekle
+        li.innerHTML = `
+            <span>${gorevMetni}</span>
+            <button class="sil-btn">Sil</button>
+        `;
+        
+        // 3. Silme butonuna tıklama özelliği ekle
+        const silBtn = li.querySelector('.sil-btn');
+        silBtn.addEventListener('click', () => {
+            li.style.opacity = '0'; // Önce görünmez yap (efekt için)
+            setTimeout(() => li.remove(), 300); // 0.3 saniye sonra tamamen sil
+        });
+
+        // 4. Listeye ekle ve inputu temizle
+        liste.appendChild(li);
+        input.value = "";
+        input.focus(); // Tekrar yazmaya hazır ol
+    } else {
+        alert("Boş görev mi olur? Bir şeyler yaz!");
+    }
+});
+</script>
+</body>
+</html>
